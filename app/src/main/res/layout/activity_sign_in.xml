@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/screenBg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="24dp" android:background="?attr/scrollBg">
+
+    <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+        android:src="@drawable/ic_back" android:background="@drawable/bg_circle_btn"
+        android:contentDescription="Back to welcome" app:tint="@color/on_surface" />
+
+    <TextView android:text="Welcome back" style="@style/Naro.Text.Headline" android:layout_marginTop="24dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="Sign in with your email and password, or use your device fingerprint."
+        style="@style/Naro.Text.Body" android:layout_marginTop="8dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilEmail"
+        style="@style/Naro.Input" android:hint="Email address" app:startIconDrawable="@drawable/ic_mail"
+        android:layout_marginTop="24dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEmail"
+          android:inputType="textEmailAddress" android:maxLines="1" android:autofillHints="emailAddress"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPassword"
+        style="@style/Naro.Input" android:hint="Password" app:startIconDrawable="@drawable/ic_lock"
+        app:endIconMode="password_toggle" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPassword"
+          android:inputType="textPassword" android:maxLines="1" android:autofillHints="password"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView android:id="@+id/tvForgot" android:text="Forgot password?" android:textSize="15sp" android:textStyle="bold"
+        android:textColor="@color/primary" android:layout_gravity="end" android:padding="8dp" android:layout_marginTop="4dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+    <TextView android:id="@+id/tvError" android:visibility="gone" android:textColor="@color/error" android:textSize="14sp"
+        android:layout_marginTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnSubmit"
+        style="@style/Naro.Button.Primary" android:text="Sign in to Naro" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnBiometric"
+        style="@style/Naro.Button.Secondary" android:text="Sign in with biometrics"
+        app:icon="@drawable/ic_fingerprint" app:iconGravity="textStart" app:iconTint="@color/on_secondary_container"
+        android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center" android:layout_marginTop="24dp">
+      <TextView android:text="New to Naro?" style="@style/Naro.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/tvCreate" android:text="Create account" android:textSize="15sp" android:textStyle="bold"
+          android:textColor="@color/primary" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:text="Every request is signed with a hardware-backed key" style="@style/Naro.Text.Label"
+        android:gravity="center" android:layout_marginTop="8dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:id="@+id/llDemo" android:visibility="gone" android:orientation="vertical"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <TextView android:text="DEBUG BUILD ONLY - demo accounts" style="@style/Naro.Text.Label"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnDemoResident" style="@style/Naro.Button.Secondary"
+          android:text="Demo: Resident" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnDemoStaff" style="@style/Naro.Button.Secondary"
+          android:text="Demo: Municipal staff" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnDemoResponder" style="@style/Naro.Button.Secondary"
+          android:text="Demo: Emergency responder" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

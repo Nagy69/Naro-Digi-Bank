@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/screenBg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+      android:padding="24dp" android:background="?attr/scrollBg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+      <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+          android:src="@drawable/ic_back" android:background="@drawable/bg_circle_btn"
+          android:contentDescription="@string/cd_back" app:tint="@color/primary" />
+      <TextView android:text="@string/menu_title" style="@style/Naro.Text.Headline" android:layout_marginStart="16dp"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:gravity="center_horizontal" android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation" android:padding="20dp"
+        android:layout_marginTop="20dp">
+      <ImageView android:id="@+id/ivAvatar" android:layout_width="96dp" android:layout_height="96dp"
+          android:background="@drawable/bg_circle_btn" android:clipToOutline="true" android:scaleType="centerCrop"
+          android:contentDescription="@string/menu_profile_photo" />
+      <TextView android:id="@+id/tvName" android:text="-" style="@style/Naro.Text.Title" android:textSize="18sp"
+          android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/tvRole" android:text="-" style="@style/Naro.Text.Label"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:layout_marginTop="16dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnChoosePhoto" style="@style/Naro.Button.Primary"
+            android:text="@string/menu_change_photo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <Space android:layout_width="12dp" android:layout_height="0dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnRemovePhoto" style="@style/Naro.Button.Secondary"
+            android:text="@string/menu_remove_photo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+      </LinearLayout>
+      <TextView android:text="@string/photo_hint" style="@style/Naro.Text.Label" android:layout_marginTop="10dp"
+          android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/llMenu" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_marginTop="20dp" />
+  </LinearLayout>
+</ScrollView>

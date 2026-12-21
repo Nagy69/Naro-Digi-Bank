@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Naro Digi Bank</string>
+    <string name="menu_title">Menu</string>
+    <string name="menu_profile_photo">Profile photo</string>
+    <string name="menu_change_photo">Choose photo</string>
+    <string name="menu_remove_photo">Remove photo</string>
+    <string name="photo_saved">Profile photo updated</string>
+    <string name="photo_failed">Could not use that image</string>
+    <string name="photo_removed">Profile photo removed</string>
+    <string name="photo_hint">Kept only on this phone, for your account. Location data in the photo is not kept.</string>
+    <string name="menu_payments">Payments</string>
+    <string name="menu_payments_sub">Your balance, top-ups and charging payments</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_language_sub">English or Türkçe</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_help_sub">How Naro works</string>
+    <string name="menu_support">Support</string>
+    <string name="menu_support_sub">Send us an e-mail</string>
+    <string name="menu_about">About</string>
+    <string name="menu_about_sub">Version and demo notice</string>
+    <string name="language_title">Language</string>
+    <string name="language_en">English</string>
+    <string name="language_tr">Türkçe</string>
+    <string name="payments_title">Payments</string>
+    <string name="payments_balance">Balance</string>
+    <string name="payments_empty">No payments yet. Add money to get started.</string>
+    <string name="payments_added">Money added</string>
+    <string name="payments_charge">Charging payment</string>
+    <string name="payments_note">Demo wallet with mock rates. No real money moves.</string>
+    <string name="help_title">Help</string>
+    <string name="faq1_q">How do I add money?</string>
+    <string name="faq1_a">On the home screen, enter an amount, pick a currency and tap Add money. It is converted to TRY at the demo rate.</string>
+    <string name="faq2_q">How much does charging cost and how do I unlock?</string>
+    <string name="faq2_a">A charge costs 50.00 TRY. Tap Pay for charging, then Unlock EV charger. Unlocking also needs you to be near the charger (GPS) and to confirm with your fingerprint or face.</string>
+    <string name="faq3_q">Why was my unlock denied?</string>
+    <string name="faq3_a">Usually you have not paid 50 TRY yet, you are outside the 150 m area around the charger, or your role is not allowed to do it.</string>
+    <string name="faq4_q">Who can use Streetlight and Emergency override?</string>
+    <string name="faq4_a">Streetlight is for municipal staff. Emergency override is for emergency responders. Other roles are refused by the city controller.</string>
+    <string name="faq5_q">What happens if I am offline?</string>
+    <string name="faq5_a">Payments, unlock and streetlight requests are queued on your phone and sent when the connection returns. Emergency override is never queued: it must reach the city controller live.</string>
+    <string name="faq6_q">Is my data safe?</string>
+    <string name="faq6_a">Passwords are stored as salted hashes, requests are signed, and every action is written to a tamper-evident log. This is a demo app, not a real bank.</string>
+    <string name="support_subject">Naro Digi Bank support</string>
+    <string name="support_body">Hello,\n\nI need help with:\n</string>
+    <string name="support_no_mail" formatted="true">No e-mail app found. Write to %1$s.</string>
+    <string name="about_title">About Naro Digi Bank</string>
+    <string name="about_body" formatted="true">Version %1$s\n\nA demo of a smart-city payment and control app. Balances and payments are simulated with mock rates. No real money moves and no bank deposit insurance applies.</string>
+    <string name="ok">OK</string>
+    <string name="hello_name" formatted="true">Hello, %1$s</string>
+    <string name="city_link">City link</string>
+    <string name="roundtrip">Round-trip to the city controller</string>
+    <string name="city_actions">City actions</string>
+    <string name="unlock_title">Unlock EV charger</string>
+    <string name="unlock_sub">Needs payment + GPS</string>
+    <string name="streetlight">Streetlight</string>
+    <string name="municipal_only">Municipal staff only</string>
+    <string name="emergency_title">Emergency override</string>
+    <string name="responders_only">Responders only</string>
+    <string name="monitor_title">Security monitor</string>
+    <string name="monitor_sub">Latency + audit log</string>
+    <string name="wallet">Wallet</string>
+    <string name="available_balance">Available balance</string>
+    <string name="amount">Amount</string>
+    <string name="tariff">Tariff: 50.00 TRY per charge (mock rates: 1 USDT = 35 TRY)</string>
+    <string name="add_money">Add money</string>
+    <string name="pay_charging">Pay for charging</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="no_activity">No activity yet. Add money to get started.</string>
+    <string name="export_users">Export users to .txt (auto e-mail)</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_profile">Profile photo, opens menu</string>
+    <string name="cd_signout">Sign out</string>
+    <string name="cd_back">Back</string>
+    <string name="transfer_title">Send money</string>
+    <string name="transfer_my_iban">Your IBAN</string>
+    <string name="transfer_copy">Copy</string>
+    <string name="iban_copied">IBAN copied</string>
+    <string name="transfer_name_hint">Recipient name</string>
+    <string name="transfer_iban_hint">Recipient IBAN (TR...)</string>
+    <string name="transfer_amount_hint">Amount (TRY)</string>
+    <string name="transfer_note_hint">Description (optional)</string>
+    <string name="transfer_send">Send</string>
+    <string name="transfer_limits">Limits: up to 50,000.00 TRY per transfer and 100,000.00 TRY per day.</string>
+    <string name="transfer_demo_note">Demo bank: no real money moves. A transfer to another Naro user on this phone arrives instantly. Other IBAN numbers are simulated: the money just leaves your demo balance.</string>
+    <string name="transfer_confirm_title">Confirm transfer</string>
+    <string name="transfer_confirm_body" formatted="true">Send %1$s TRY to %2$s?\n%3$s</string>
+    <string name="transfer_ok_internal" formatted="true">Sent %1$s TRY to %2$s. It arrived in their Naro wallet.</string>
+    <string name="transfer_ok_external" formatted="true">Sent %1$s TRY to %2$s (simulated, no real money moved).</string>
+    <string name="tr_err_name">Enter the recipient name (letters only).</string>
+    <string name="tr_err_iban">That IBAN is not valid. Turkish IBAN numbers start with TR and have 26 characters.</string>
+    <string name="tr_err_self">You cannot send money to your own IBAN.</string>
+    <string name="tr_err_amount">Enter an amount above 0 with at most 2 decimals.</string>
+    <string name="tr_err_max">The limit is 50,000.00 TRY per transfer.</string>
+    <string name="tr_err_daily">This would pass the daily limit of 100,000.00 TRY.</string>
+    <string name="tr_err_funds">Not enough balance. Add money first.</string>
+    <string name="tr_err_note">The description may only contain letters, digits and . , - (up to 40 characters).</string>
+    <string name="tr_err_failed">Something went wrong. Nothing was changed.</string>
+    <string name="notif_transfer_title">Transfer sent</string>
+    <string name="stepup_title">Confirm it is you</string>
+    <string name="stepup_unavailable">Set a screen lock or fingerprint on this phone to do this.</string>
+    <string name="stepup_failed">Verification cancelled.</string>
+    <string name="cards_title">My cards</string>
+    <string name="cards_empty">You have no cards yet. Create an online card for shopping on the internet.</string>
+    <string name="cards_create">Create online card</string>
+    <string name="cards_create_title">New online card</string>
+    <string name="cards_nickname_hint">Card name (for example Shopping)</string>
+    <string name="cards_nickname_default">Online shopping</string>
+    <string name="cards_limit_hint">Monthly limit (TRY)</string>
+    <string name="cards_created">Card created</string>
+    <string name="cards_err_name">Card name: 2 to 24 letters or digits.</string>
+    <string name="cards_err_limit">Enter a monthly limit from 1 to 50,000 TRY.</string>
+    <string name="cards_err_max">You can have up to 3 cards.</string>
+    <string name="cards_status_active">ACTIVE</string>
+    <string name="cards_status_frozen">FROZEN</string>
+    <string name="cards_valid_thru">VALID THRU</string>
+    <string name="cards_online_demo">ONLINE · DEMO</string>
+    <string name="cards_limit" formatted="true">Monthly limit %1$s</string>
+    <string name="cards_show">Show details</string>
+    <string name="cards_freeze">Freeze</string>
+    <string name="cards_unfreeze">Unfreeze</string>
+    <string name="cards_delete">Delete</string>
+    <string name="cards_test">Test purchase (25 TRY)</string>
+    <string name="cards_delete_confirm" formatted="true">Delete card %1$s? This cannot be undone.</string>
+    <string name="cards_details_title">Card details</string>
+    <string name="cards_details_body" formatted="true">Number: %1$s\nExpiry: %2$s\nCVV: %3$s\n\nShown for 30 seconds.</string>
+    <string name="cards_frozen_msg">Card frozen</string>
+    <string name="cards_unfrozen_msg">Card active again</string>
+    <string name="cards_deleted">Card deleted</string>
+    <string name="card_not_found">Card not found.</string>
+    <string name="cards_demo_note">Demo cards only. They cannot be used at real shops and no real money moves.</string>
+    <string name="purchase_ok" formatted="true">Demo Shop charged %1$s TRY to card %2$s.</string>
+    <string name="purchase_err_frozen">Declined: the card is frozen.</string>
+    <string name="purchase_err_limit">Declined: monthly card limit reached.</string>
+    <string name="purchase_err_funds">Declined: not enough balance.</string>
+    <string name="payments_transfer_out">Transfer sent</string>
+    <string name="payments_transfer_in">Transfer received</string>
+    <string name="payments_card">Card purchase</string>
+    <string name="menu_transfer">Send money</string>
+    <string name="menu_transfer_sub">Transfer to an IBAN</string>
+    <string name="menu_cards">My cards</string>
+    <string name="menu_cards_sub">View cards or create an online card</string>
+    <string name="btn_pay_bill">Pay bill</string>
+    <string name="payments_bill">Bill payment</string>
+    <string name="notif_bill_title">Bill paid</string>
+    <string name="bill_title">Pay bill</string>
+    <string name="bill_type">Bill type</string>
+    <string name="bill_electricity">Electricity</string>
+    <string name="bill_water">Water</string>
+    <string name="bill_gas">Natural gas</string>
+    <string name="bill_internet">Internet</string>
+    <string name="bill_mobile">Mobile phone</string>
+    <string name="bill_subscriber_hint">Subscriber number (6-12 digits)</string>
+    <string name="bill_pay">Pay</string>
+    <string name="bill_confirm_title">Confirm payment</string>
+    <string name="bill_confirm_body" formatted="true">Pay %1$s TRY for %2$s, subscriber %3$s?</string>
+    <string name="bill_ok" formatted="true">Paid %1$s TRY for %2$s.</string>
+    <string name="bill_err_type">Choose a bill type.</string>
+    <string name="bill_err_subscriber">Enter the subscriber number: 6 to 12 digits.</string>
+    <string name="bill_err_max">The most you can pay for one bill is 20,000.00 TRY.</string>
+    <string name="bill_demo_note">Demo bank: no real biller is contacted. The amount just leaves your demo balance.</string>
+    <string name="menu_appearance">Appearance</string>
+    <string name="menu_appearance_sub">Light or dark</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="theme_system">Follow phone setting</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="btn_send_money">Send money</string>
+    <string name="btn_my_cards">My cards</string>
+    <string name="debug_add_money">DEBUG BUILD ONLY: add 500 TRY</string>
+    <string name="debug_add_money_sub">Test hook, not in release builds</string>
+</resources>

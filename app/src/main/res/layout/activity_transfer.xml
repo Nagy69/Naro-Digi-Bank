@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/screenBg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+      android:padding="24dp" android:background="?attr/scrollBg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+      <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+          android:src="@drawable/ic_back" android:background="@drawable/bg_circle_btn"
+          android:contentDescription="@string/cd_back" app:tint="@color/primary" />
+      <TextView android:text="@string/transfer_title" style="@style/Naro.Text.Headline" android:layout_marginStart="16dp"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation" android:padding="20dp" android:layout_marginTop="20dp">
+      <TextView android:text="@string/available_balance" style="@style/Naro.Text.Label" android:textColor="@color/secondary"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/tvBalance" android:text="₺0.00" android:textSize="28sp" android:textStyle="bold"
+          android:textColor="@color/primary" android:fontFeatureSettings="tnum"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:text="@string/transfer_my_iban" style="@style/Naro.Text.Label" android:textColor="@color/secondary"
+          android:layout_marginTop="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/tvMyIban" android:text="-" android:textSize="15sp" android:textStyle="bold"
+            android:textColor="@color/primary" android:fontFamily="monospace" android:textIsSelectable="true"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCopyIban" style="@style/Naro.Button.Text"
+            android:text="@string/transfer_copy" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvResult" android:visibility="gone" android:textSize="14sp"
+        android:textColor="@color/on_secondary_container" android:background="@drawable/bg_banner_ok" android:padding="12dp"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp" android:layout_marginTop="16dp">
+      <com.google.android.material.textfield.TextInputLayout style="@style/Naro.Input" android:hint="@string/transfer_name_hint"
+          android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName" android:inputType="textPersonName|textCapWords"
+            android:maxLines="1" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout style="@style/Naro.Input" android:hint="@string/transfer_iban_hint"
+          android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etIban" android:inputType="textCapCharacters|textNoSuggestions"
+            android:maxLines="1" android:maxLength="34" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout style="@style/Naro.Input" android:hint="@string/transfer_amount_hint"
+          android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAmount" android:inputType="numberDecimal"
+            android:maxLines="1" android:maxLength="10" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout style="@style/Naro.Input" android:hint="@string/transfer_note_hint"
+          android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etNote" android:inputType="text"
+            android:maxLines="1" android:maxLength="40" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnSend" style="@style/Naro.Button.Primary"
+          android:text="@string/transfer_send" android:layout_marginTop="16dp"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <TextView android:text="@string/transfer_limits" style="@style/Naro.Text.Label" android:layout_marginTop="12dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="@string/transfer_demo_note" style="@style/Naro.Text.Label" android:layout_marginTop="6dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+  </LinearLayout>
+</ScrollView>

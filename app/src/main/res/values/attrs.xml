@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="screenBg" format="reference|color" />
+    <attr name="cardFill" format="reference|color" />
+    <attr name="cardStroke" format="reference|color" />
+    <attr name="sandFill" format="reference|color" />
+    <attr name="sandStroke" format="reference|color" />
+    <attr name="heroFill" format="reference|color" />
+    <attr name="cardHighlight" format="reference|color" />
+    <attr name="cardElevation" format="dimension" />
+    <attr name="scrollBg" format="reference|color" />
+</resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Naro Digi Bank</string>
+    <string name="menu_title">Menü</string>
+    <string name="menu_profile_photo">Profil fotoğrafı</string>
+    <string name="menu_change_photo">Fotoğraf seç</string>
+    <string name="menu_remove_photo">Fotoğrafı kaldır</string>
+    <string name="photo_saved">Profil fotoğrafı güncellendi</string>
+    <string name="photo_failed">Bu görsel kullanılamadı</string>
+    <string name="photo_removed">Profil fotoğrafı kaldırıldı</string>
+    <string name="photo_hint">Yalnızca bu telefonda, hesabınız için saklanır. Fotoğraftaki konum bilgisi tutulmaz.</string>
+    <string name="menu_payments">Ödemeler</string>
+    <string name="menu_payments_sub">Bakiyeniz, yüklemeler ve şarj ödemeleriniz</string>
+    <string name="menu_language">Dil</string>
+    <string name="menu_language_sub">English veya Türkçe</string>
+    <string name="menu_help">Yardım</string>
+    <string name="menu_help_sub">Naro nasıl çalışır</string>
+    <string name="menu_support">Destek</string>
+    <string name="menu_support_sub">Bize e-posta gönderin</string>
+    <string name="menu_about">Hakkında</string>
+    <string name="menu_about_sub">Sürüm ve demo bildirimi</string>
+    <string name="language_title">Dil</string>
+    <string name="language_en">English</string>
+    <string name="language_tr">Türkçe</string>
+    <string name="payments_title">Ödemeler</string>
+    <string name="payments_balance">Bakiye</string>
+    <string name="payments_empty">Henüz ödeme yok. Başlamak için para ekleyin.</string>
+    <string name="payments_added">Para eklendi</string>
+    <string name="payments_charge">Şarj ödemesi</string>
+    <string name="payments_note">Sahte kurlarla çalışan demo cüzdan. Gerçek para hareket etmez.</string>
+    <string name="help_title">Yardım</string>
+    <string name="faq1_q">Nasıl para eklerim?</string>
+    <string name="faq1_a">Ana ekranda bir tutar girin, para birimini seçin ve Para ekle düğmesine dokunun. Tutar demo kuruyla TRY cinsine çevrilir.</string>
+    <string name="faq2_q">Şarj ne kadar tutar ve kilidi nasıl açarım?</string>
+    <string name="faq2_a">Bir şarj 50,00 TRY tutar. Şarj için öde düğmesine, ardından EV şarj cihazını aç düğmesine dokunun. Kilit açmak için ayrıca şarj cihazının yakınında olmanız (GPS) ve parmak izi ya da yüzle onaylamanız gerekir.</string>
+    <string name="faq3_q">Kilit açma isteğim neden reddedildi?</string>
+    <string name="faq3_a">Genellikle henüz 50 TRY ödemediniz, şarj cihazının çevresindeki 150 m alanın dışındasınız ya da rolünüzün bu işlem için yetkisi yok.</string>
+    <string name="faq4_q">Sokak lambasını ve acil durum müdahalesini kim kullanabilir?</string>
+    <string name="faq4_a">Sokak lambası belediye personeli içindir. Acil durum müdahalesi acil müdahale ekipleri içindir. Diğer roller şehir denetleyicisi tarafından reddedilir.</string>
+    <string name="faq5_q">Çevrimdışı olursam ne olur?</string>
+    <string name="faq5_a">Ödeme, kilit açma ve sokak lambası istekleri telefonunuzda kuyruğa alınır ve bağlantı gelince gönderilir. Acil durum müdahalesi hiçbir zaman kuyruğa alınmaz: şehir denetleyicisine canlı ulaşmalıdır.</string>
+    <string name="faq6_q">Verilerim güvende mi?</string>
+    <string name="faq6_a">Parolalar tuzlanmış özet olarak saklanır, istekler imzalanır ve her işlem kurcalamaya karşı korumalı bir kayda yazılır. Bu bir demo uygulamadır, gerçek bir banka değildir.</string>
+    <string name="support_subject">Naro Digi Bank destek</string>
+    <string name="support_body">Merhaba,\n\nŞu konuda yardıma ihtiyacım var:\n</string>
+    <string name="support_no_mail" formatted="true">E-posta uygulaması bulunamadı. %1$s adresine yazın.</string>
+    <string name="about_title">Naro Digi Bank hakkında</string>
+    <string name="about_body" formatted="true">Sürüm %1$s\n\nAkıllı şehir ödeme ve kontrol uygulamasının bir demosudur. Bakiyeler ve ödemeler sahte kurlarla simüle edilir. Gerçek para hareket etmez ve banka mevduat sigortası geçerli değildir.</string>
+    <string name="ok">Tamam</string>
+    <string name="hello_name" formatted="true">Merhaba, %1$s</string>
+    <string name="city_link">Şehir bağlantısı</string>
+    <string name="roundtrip">Şehir denetleyicisine gidiş-dönüş</string>
+    <string name="city_actions">Şehir işlemleri</string>
+    <string name="unlock_title">EV şarj cihazını aç</string>
+    <string name="unlock_sub">Ödeme + GPS gerekir</string>
+    <string name="streetlight">Sokak lambası</string>
+    <string name="municipal_only">Yalnızca belediye personeli</string>
+    <string name="emergency_title">Acil durum müdahalesi</string>
+    <string name="responders_only">Yalnızca acil müdahale ekipleri</string>
+    <string name="monitor_title">Güvenlik monitörü</string>
+    <string name="monitor_sub">Gecikme + denetim kaydı</string>
+    <string name="wallet">Cüzdan</string>
+    <string name="available_balance">Kullanılabilir bakiye</string>
+    <string name="amount">Tutar</string>
+    <string name="tariff">Tarife: şarj başına 50,00 TRY (sahte kurlar: 1 USDT = 35 TRY)</string>
+    <string name="add_money">Para ekle</string>
+    <string name="pay_charging">Şarj için öde</string>
+    <string name="recent_activity">Son hareketler</string>
+    <string name="no_activity">Henüz hareket yok. Başlamak için para ekleyin.</string>
+    <string name="export_users">Kullanıcıları .txt olarak dışa aktar (otomatik e-posta)</string>
+    <string name="cd_menu">Menü</string>
+    <string name="cd_profile">Profil fotoğrafı, menüyü açar</string>
+    <string name="cd_signout">Çıkış yap</string>
+    <string name="cd_back">Geri</string>
+    <string name="transfer_title">Para gönder</string>
+    <string name="transfer_my_iban">IBAN numaranız</string>
+    <string name="transfer_copy">Kopyala</string>
+    <string name="iban_copied">IBAN kopyalandı</string>
+    <string name="transfer_name_hint">Alıcı adı</string>
+    <string name="transfer_iban_hint">Alıcı IBAN (TR...)</string>
+    <string name="transfer_amount_hint">Tutar (TRY)</string>
+    <string name="transfer_note_hint">Açıklama (isteğe bağlı)</string>
+    <string name="transfer_send">Gönder</string>
+    <string name="transfer_limits">Limitler: transfer başına 50.000,00 TRY, günlük 100.000,00 TRY.</string>
+    <string name="transfer_demo_note">Demo banka: gerçek para hareket etmez. Bu telefondaki başka bir Naro kullanıcısına yapılan transfer anında ulaşır. Diğer IBAN numaraları simüle edilir: para yalnızca demo bakiyenizden düşer.</string>
+    <string name="transfer_confirm_title">Transferi onayla</string>
+    <string name="transfer_confirm_body" formatted="true">%2$s alıcısına %1$s TRY gönderilsin mi?\n%3$s</string>
+    <string name="transfer_ok_internal" formatted="true">%2$s alıcısına %1$s TRY gönderildi. Tutar Naro cüzdanına ulaştı.</string>
+    <string name="transfer_ok_external" formatted="true">%2$s alıcısına %1$s TRY gönderildi (simüle, gerçek para hareket etmedi).</string>
+    <string name="tr_err_name">Alıcı adını girin (yalnızca harf).</string>
+    <string name="tr_err_iban">Bu IBAN geçerli değil. Türk IBAN numaraları TR ile başlar ve 26 karakterdir.</string>
+    <string name="tr_err_self">Kendi IBAN numaranıza para gönderemezsiniz.</string>
+    <string name="tr_err_amount">0 üzerinde, en çok 2 ondalıklı bir tutar girin.</string>
+    <string name="tr_err_max">Transfer başına limit 50.000,00 TRY.</string>
+    <string name="tr_err_daily">Bu işlem 100.000,00 TRY günlük limiti aşar.</string>
+    <string name="tr_err_funds">Bakiye yetersiz. Önce para ekleyin.</string>
+    <string name="tr_err_note">Açıklama yalnızca harf, rakam ve . , - içerebilir (en çok 40 karakter).</string>
+    <string name="tr_err_failed">Bir sorun oluştu. Hiçbir şey değişmedi.</string>
+    <string name="notif_transfer_title">Transfer gönderildi</string>
+    <string name="stepup_title">Kimliğinizi doğrulayın</string>
+    <string name="stepup_unavailable">Bunu yapmak için telefonunuzda ekran kilidi veya parmak izi ayarlayın.</string>
+    <string name="stepup_failed">Doğrulama iptal edildi.</string>
+    <string name="cards_title">Kartlarım</string>
+    <string name="cards_empty">Henüz kartınız yok. İnternet alışverişi için bir online kart oluşturun.</string>
+    <string name="cards_create">Online kart oluştur</string>
+    <string name="cards_create_title">Yeni online kart</string>
+    <string name="cards_nickname_hint">Kart adı (örneğin Alışveriş)</string>
+    <string name="cards_nickname_default">Online alışveriş</string>
+    <string name="cards_limit_hint">Aylık limit (TRY)</string>
+    <string name="cards_created">Kart oluşturuldu</string>
+    <string name="cards_err_name">Kart adı: 2 ila 24 harf veya rakam.</string>
+    <string name="cards_err_limit">1 ile 50.000 TRY arasında aylık limit girin.</string>
+    <string name="cards_err_max">En fazla 3 kartınız olabilir.</string>
+    <string name="cards_status_active">AKTİF</string>
+    <string name="cards_status_frozen">DONDURULDU</string>
+    <string name="cards_valid_thru">SON KULLANMA</string>
+    <string name="cards_online_demo">ONLINE · DEMO</string>
+    <string name="cards_limit" formatted="true">Aylık limit %1$s</string>
+    <string name="cards_show">Ayrıntıları göster</string>
+    <string name="cards_freeze">Dondur</string>
+    <string name="cards_unfreeze">Çöz</string>
+    <string name="cards_delete">Sil</string>
+    <string name="cards_test">Deneme alışverişi (25 TRY)</string>
+    <string name="cards_delete_confirm" formatted="true">%1$s kartı silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="cards_details_title">Kart ayrıntıları</string>
+    <string name="cards_details_body" formatted="true">Numara: %1$s\nSon kullanma: %2$s\nCVV: %3$s\n\n30 saniye gösterilir.</string>
+    <string name="cards_frozen_msg">Kart donduruldu</string>
+    <string name="cards_unfrozen_msg">Kart yeniden aktif</string>
+    <string name="cards_deleted">Kart silindi</string>
+    <string name="card_not_found">Kart bulunamadı.</string>
+    <string name="cards_demo_note">Yalnızca demo kartlar. Gerçek mağazalarda kullanılamaz ve gerçek para hareket etmez.</string>
+    <string name="purchase_ok" formatted="true">Demo Shop, %2$s kartından %1$s TRY çekti.</string>
+    <string name="purchase_err_frozen">Reddedildi: kart dondurulmuş.</string>
+    <string name="purchase_err_limit">Reddedildi: aylık kart limitine ulaşıldı.</string>
+    <string name="purchase_err_funds">Reddedildi: bakiye yetersiz.</string>
+    <string name="payments_transfer_out">Gönderilen transfer</string>
+    <string name="payments_transfer_in">Gelen transfer</string>
+    <string name="payments_card">Kart alışverişi</string>
+    <string name="menu_transfer">Para gönder</string>
+    <string name="menu_transfer_sub">IBAN numarasına transfer</string>
+    <string name="menu_cards">Kartlarım</string>
+    <string name="menu_cards_sub">Kartlarınızı görün veya online kart oluşturun</string>
+    <string name="btn_pay_bill">Fatura öde</string>
+    <string name="payments_bill">Fatura ödemesi</string>
+    <string name="notif_bill_title">Fatura ödendi</string>
+    <string name="bill_title">Fatura öde</string>
+    <string name="bill_type">Fatura türü</string>
+    <string name="bill_electricity">Elektrik</string>
+    <string name="bill_water">Su</string>
+    <string name="bill_gas">Doğalgaz</string>
+    <string name="bill_internet">İnternet</string>
+    <string name="bill_mobile">Cep telefonu</string>
+    <string name="bill_subscriber_hint">Abone numarası (6-12 hane)</string>
+    <string name="bill_pay">Öde</string>
+    <string name="bill_confirm_title">Ödemeyi onayla</string>
+    <string name="bill_confirm_body" formatted="true">%2$s için %1$s TRY ödensin mi? Abone no: %3$s</string>
+    <string name="bill_ok" formatted="true">%2$s için %1$s TRY ödendi.</string>
+    <string name="bill_err_type">Bir fatura türü seçin.</string>
+    <string name="bill_err_subscriber">Abone numarasını girin: 6 ile 12 hane.</string>
+    <string name="bill_err_max">Tek fatura için en fazla 20.000,00 TRY ödenebilir.</string>
+    <string name="bill_demo_note">Demo banka: gerçek bir kuruma ödeme yapılmaz. Tutar yalnızca demo bakiyenizden düşer.</string>
+    <string name="menu_appearance">Görünüm</string>
+    <string name="menu_appearance_sub">Açık veya koyu</string>
+    <string name="appearance_title">Görünüm</string>
+    <string name="theme_system">Telefon ayarını izle</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="btn_send_money">Para gönder</string>
+    <string name="btn_my_cards">Kartlarım</string>
+    <string name="debug_add_money">DEBUG: 500 TRY ekle</string>
+    <string name="debug_add_money_sub">Test aracı, yayın sürümünde yok</string>
+</resources>

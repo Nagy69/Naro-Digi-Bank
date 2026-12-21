@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:background="?attr/screenBg">
+  <TextView android:text="EMERGENCY OVERRIDE" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/error"
+      android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/tvEmInfo" android:text="Requires: EMERGENCY_RESPONDER role, fingerprint/PIN, and GPS within the gate geofence."
+      android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <com.google.android.material.button.MaterialButton style="@style/Naro.Button.Secondary" android:id="@+id/btnAuth" android:text="1. Verify identity (fingerprint / PIN)"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+  <com.google.android.material.button.MaterialButton style="@style/Naro.Button.Primary" android:layout_marginTop="12dp" android:id="@+id/btnOverride" android:text="2. Send priority override (gate-01)"
+      android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/tvEmResult" android:text="" android:textSize="16sp" android:layout_marginTop="16dp"
+      android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

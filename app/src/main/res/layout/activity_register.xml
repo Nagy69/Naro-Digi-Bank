@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/screenBg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="24dp" android:background="?attr/scrollBg">
+
+    <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+        android:src="@drawable/ic_back" android:background="@drawable/bg_circle_btn"
+        android:contentDescription="Back to welcome" app:tint="@color/on_surface" />
+
+    <TextView android:text="Open your Naro account" style="@style/Naro.Text.Headline" android:layout_marginTop="24dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:text="Create your personal banking profile in under a minute."
+        style="@style/Naro.Text.Body" android:layout_marginTop="8dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilName"
+        style="@style/Naro.Input" android:hint="Full name" app:startIconDrawable="@drawable/ic_person"
+        app:helperText="As shown on your ID" android:layout_marginTop="24dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etName"
+          android:inputType="textPersonName|textCapWords" android:maxLines="1" android:autofillHints="name"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilEmail"
+        style="@style/Naro.Input" android:hint="Email address" app:startIconDrawable="@drawable/ic_mail"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEmail"
+          android:inputType="textEmailAddress" android:maxLines="1" android:autofillHints="emailAddress"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPhone"
+        style="@style/Naro.Input" android:hint="Mobile number" app:startIconDrawable="@drawable/ic_phone"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPhone"
+          android:inputType="phone" android:maxLines="1" android:autofillHints="phone"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilPassword"
+        style="@style/Naro.Input" android:hint="Create password" app:startIconDrawable="@drawable/ic_lock"
+        app:endIconMode="password_toggle" app:helperText="Use 8+ characters with at least one number"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPassword"
+          android:inputType="textPassword" android:maxLines="1" android:autofillHints="newPassword"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView android:text="Account type (decides which city actions you may request)" style="@style/Naro.Text.Label"
+        android:textStyle="bold" android:layout_marginTop="20dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.chip.ChipGroup android:id="@+id/cgRole" app:singleSelection="true" app:selectionRequired="true"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+      <com.google.android.material.chip.Chip android:id="@+id/chipResident" style="@style/Widget.Material3.Chip.Filter"
+          android:text="Resident" android:checked="true" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <com.google.android.material.chip.Chip android:id="@+id/chipStaff" style="@style/Widget.Material3.Chip.Filter"
+          android:text="Municipal staff" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <com.google.android.material.chip.Chip android:id="@+id/chipResponder" style="@style/Widget.Material3.Chip.Filter"
+          android:text="Emergency responder" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <CheckBox android:id="@+id/cbTerms" android:checked="true" android:layout_marginTop="8dp"
+        android:text="I agree to the Naro Terms of Service and Privacy Policy."
+        android:textSize="14sp" android:textColor="@color/on_surface_variant"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <TextView android:id="@+id/tvError" android:visibility="gone" android:textColor="@color/error" android:textSize="14sp"
+        android:layout_marginTop="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnSubmit"
+        style="@style/Naro.Button.Primary" android:text="Create my account" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center" android:layout_marginTop="16dp">
+      <TextView android:text="Already have an account?" style="@style/Naro.Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/tvSignIn" android:text="Sign in" android:textSize="15sp" android:textStyle="bold"
+          android:textColor="@color/primary" android:padding="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

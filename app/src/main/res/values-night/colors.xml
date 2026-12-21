@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark palette: Obsidian Black #101010, Champagne Gold #E8CBA0, Deep Burgundy #6B1E2B, Dark Bronze #514333, Ivory #F5EBDD -->
+    <color name="brand_burgundy">#6B1E2B</color>
+    <color name="brand_sand">#6B5A45</color>
+    <color name="brand_sand_soft">#E8CBA0</color>
+    <color name="success">#7BD3A5</color>
+    <color name="warning">#F2B96B</color>
+    <color name="primary">#E8CBA0</color>
+    <color name="on_primary">#101010</color>
+    <color name="primary_container">#6B1E2B</color>
+    <color name="on_primary_container">#F5EBDD</color>
+    <color name="secondary">#CDB48F</color>
+    <color name="secondary_container">#514333</color>
+    <color name="on_secondary_container">#F5EBDD</color>
+    <color name="error">#FFB4AB</color>
+    <color name="error_container">#93000A</color>
+    <color name="background">#101010</color>
+    <color name="surface_low">#161514</color>
+    <color name="surface_high">#2A2623</color>
+    <color name="surface_lowest">#2A241D</color>
+    <color name="on_surface">#F5EBDD</color>
+    <color name="on_surface_variant">#D8CCBB</color>
+    <color name="outline">#8C7B66</color>
+    <color name="outline_variant">#4A4036</color>
+    <color name="card_highlight">#1AFFFFFF</color>
+    <color name="card_deep">#3A0F17</color>
+    <!-- Dark mode: no separate red block at the top, the header melts into the page. -->
+    <color name="hero_fill">#00000000</color>
+    <color name="splash_bg">#101010</color>
+</resources>

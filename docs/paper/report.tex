@@ -1,0 +1,73 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{graphicx,booktabs,hyperref,times,titlesec,enumitem}
+\titleformat{\section}{\normalfont\bfseries\small\scshape\centering}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\itshape\small}{\thesubsection}{0.5em}{}
+\setlist{nosep,leftmargin=1.2em}
+\newcommand{\todo}[1]{\textbf{[TO FILL: #1]}}
+\sloppy\begin{document}
+\twocolumn[\begin{center}
+{\Large\bfseries A Zero-Trust Android Architecture for a Smart-City IT/OT Banking Bridge:\\Design, Implementation and Adversarial Verification}\\\vspace{6pt}
+Adham Aly (220201860) --- Dept. of Computer Engineering, Ostim Technical University, Ankara\\CENG 403 Term Project, Fall 2026--2027
+\end{center}
+\begin{abstract}
+Linking a public-facing mobile banking client to physical city infrastructure (EV chargers, gates, streetlights, smart meters) exposes cyber-physical actuators to man-in-the-middle, replay, token-theft, confused-deputy, privilege-escalation and injection attacks over untrusted cellular and Wi-Fi networks. We present DigiBank, a native Java Android application and a mock CityController that apply a zero-trust methodology: strict separation of the resident UI, the crypto-wallet adapter and the actuator interface (Clean Architecture + MVVM); per-command HMAC-SHA256 signatures with Android Keystore-held keys, unique nonces and timestamps; server-side RBAC and payment checks; BiometricPrompt and GPS-geofence verification for emergency override; and a hash-chained, trigger-protected Room audit log. A priority-lane design keeps emergency traffic responsive during congestion. In a host-side benchmark with real signing and HTTP, a flooded public lane raised normal-priority p95 latency to 228\,ms while high-priority emergency requests stayed at p95 52\,ms with 100\% success; a replay/tamper/forgery suite was rejected in all seven cases. Extensions include asymmetric attestation keys, certificate-pinned TLS in a public-cloud hybrid deployment, and a TÜBİTAK~1002 / COMCEC smart-city mobile-security module.
+\end{abstract}]
+
+\section{Introduction and Threat Profile}
+DigiBank bridges IT (fiat/crypto payments) and OT (CityController actuators). Trust boundaries lie between Residents, Emergency Responders, the Android client, the CryptoWalletAdapter and the CityController. Using STRIDE/CIA (Table~\ref{t:stride}), the dominant threats are: \emph{MitM on public Wi-Fi} (tampering, information disclosure), \emph{replay} of a captured unlock/payment request (spoofing, repudiation), \emph{token theft} from a compromised device (spoofing), a \emph{confused deputy} in which a compromised payment module drives an actuator (elevation of privilege), \emph{privilege escalation} by a Resident forging an override, and \emph{SQL/Intent injection} through user input or exported components. Integrity and availability outrank confidentiality here: a forged or dropped emergency command has physical consequences, so the threat profile is that of a high-integrity, high-availability system with a large public attack surface.
+
+\begin{table}[h]\centering\footnotesize
+\caption{STRIDE summary and implemented mitigations}\label{t:stride}
+\begin{tabular}{p{.9cm}p{2.5cm}p{3.1cm}}\toprule
+\textbf{STRIDE}&\textbf{Threat}&\textbf{Mitigation (code)}\\\midrule
+S&Replay / stolen session&Nonce store + 30\,s window; Keystore sign-only key\\
+T&MitM payload edit&HMAC over all fields; TLS + pinning\\
+R&Denied command&Signed + hash-chained Room audit\\
+I&Key/PII leakage&Non-exportable key; \texttt{allowBackup=false}\\
+D&API congestion, DDoS&X-Priority lane, short timeouts, offline queue\\
+E&Confused deputy, role forgery&Isolated wallet receipts; server RBAC\\
+--&SQL / Intent injection&Room parameters; allow-list regex; non-exported components\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Architecture and Design Patterns}
+The code is split into \texttt{ui} (Activities, ViewModels, LiveData), \texttt{wallet}, \texttt{command}/\texttt{workflow}/\texttt{security}, \texttt{data} (Room, Retrofit) and \texttt{util}. The \texttt{wallet} package has no dependency on command or network code, and a payment receipt is plain data; unlocking a charger is a separate signed command whose payment is checked by the server's own ledger, so mocking or compromising the wallet grants no actuator privilege (Fig.~\ref{f:comp}). Patterns: \textbf{Singleton} (\texttt{SecurityGateway}, \texttt{RetrofitClient}, \texttt{Telemetry}); \textbf{Command} (\texttt{UnlockChargerCommand}, \texttt{ToggleStreetlightCommand}, \texttt{EmergencyOverrideCommand}, \texttt{PayCommand}, wrapped in \texttt{SignedCommand}); \textbf{Adapter} (\texttt{CryptoWalletAdapter} over BTC/USDT/TRY/USD, and \texttt{RecyclerView.Adapter} for the audit feed); \textbf{Observer} (LiveData telemetry; \texttt{FileObserver} on \texttt{./txt}); \textbf{Template Method} (\texttt{VerificationWorkflow.run()} fixes the order \emph{authenticateUser}, \emph{verifyGeolocation}, \emph{signCommand}, \emph{dispatchAndLog}).
+The signed canonical string joins type, target, payload, user, role, device id, nonce and timestamp with a bar separator. The device key is provisioned once by \texttt{/enroll} and imported into the Keystore with \texttt{PURPOSE\_SIGN} only.
+
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{component.png}\caption{Component/deployment view with trust zones.}\label{f:comp}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{class.png}\caption{MVVM + design-pattern class diagram.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{usecase.png}\caption{Use-case diagram.}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=\columnwidth]{sequence.png}\caption{Emergency override sequence.}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=0.8\textwidth]{wireframes.png}\caption{Wireframes (HTML-rendered mock-ups, not Figma): Home/wallet, Emergency Override, Live Security Monitor.}\end{figure*}
+
+\section{Design Trade-offs}
+\textbf{1. HMAC-SHA256 vs.\ RSA/ECDSA signing.} A symmetric HMAC costs microseconds on a phone CPU, whereas asymmetric signatures are slower and add certificate management; this fits the 250\,ms budget with large headroom. The cost is that the server also holds the secret, so non-repudiation is against third parties but not against the server operator, and a server-side key leak would allow forgery. We accept this for latency and simplicity and propose Keystore-resident ECDSA attestation as future work.\\
+\textbf{2. Geofence radius vs.\ false rejections.} We use 150\,m. A tighter radius resists spoofing and remote use but rejects legitimate users because of GPS drift and indoor fixes; a looser one improves availability for responders but weakens the proximity guarantee. The radius is a single constant (\texttt{Config.GEOFENCE\_RADIUS\_M}) so it can be tuned from measured false-reject rates. \\
+\textbf{3. Retry with fresh nonce.} Retries re-sign rather than resend, because a resent message would be rejected as a replay; this costs one extra HMAC per attempt.
+
+\section{Implementation}
+Retrofit/OkHttp with a custom security interceptor (host allow-list), certificate pinning when HTTPS is used, a cleartext exception limited to the emulator loopback; Room with parameterised DAOs and SQL triggers that abort \texttt{UPDATE}/\texttt{DELETE} on the audit table; BiometricPrompt (biometric or device credential), Fused Location for the geofence, and local notifications for payment and smart-meter throttling. Emergency traffic uses a second OkHttp client with shorter timeouts and \texttt{X-Priority: HIGH}, three attempts, and no offline queueing (a stale override must never fire later). Resident commands that fail are stored as \emph{intent} in Room and re-verified and re-signed when connectivity returns.
+
+\section{Verification}
+\subsection{Replay / tamper / forgery}
+Our \texttt{AttackSimulator} captures a valid signed request and replays or modifies it. Results from the mock CityController: legitimate $\rightarrow$ 200 OK; replay $\rightarrow$ 409 REPLAY; changed target $\rightarrow$ 401 BAD\_SIGNATURE; 2-minute-old $\rightarrow$ 401 STALE; Resident forging override $\rightarrow$ 403 FORBIDDEN; unlock without payment $\rightarrow$ 402 UNPAID; wrong key $\rightarrow$ 401 BAD\_SIGNATURE. \todo{Burp/ZAP screenshots of the same attacks against the emulator app, plus logs.}
+\subsection{Latency and availability}
+Table~\ref{t:lat} shows a host-side JVM benchmark (real HMAC-SHA256, real HTTP, localhost; \emph{not} measured on an Android device). The normal lane has four permits to emulate scarce capacity; 48 threads flood it during the congested runs.
+\begin{table}[h]\centering\footnotesize\caption{Host-side benchmark (ms)}\label{t:lat}
+\begin{tabular}{lrrrr}\toprule\textbf{Scenario}&p50&p95&p99&OK\%\\\midrule
+Normal, idle (n=2000)&64&80&98&100\\
+Normal, congested (n=400)&211&228&235&100\\
+HIGH, congested (n=2000)&44&52&60&100\\\bottomrule\end{tabular}\end{table}
+Idle p50 is dominated by queueing behind four permits at 16 client threads, not by signing. On-device figures (emulator LTE/3G/offline profiles via the Monitor screen) \todo{paste in-app Monitor results, n, p50/p95 and availability}.
+\subsection{Static analysis and packaging}
+\todo{Run Android Lint and SpotBugs; document at least one real finding, your patch and the before/after report.} \todo{Signed APK path and screenshot.}
+
+\section{Cloud Deployment and Attacks}
+Kali Linux was not available, so no DDoS or Kali attack run was performed; this is a stated gap. As a partial stand-in, the host-JVM \texttt{LoadTest} floods the mock CityController with concurrent signed requests (above). Public-cloud deployment of the mock CityController \todo{VM provider, public URL, observed risks} is pending.
+
+\section{Conclusion}
+Isolating the payment module, signing every state-changing command, enforcing checks again at the server, and giving emergency traffic its own lane address the main IT/OT bridge risks with small latency overhead. Limitations: symmetric keys, a mock server with demo enrollment, and benchmarks that are not yet on-device.
+
+\section*{Bonus: registered users export}
+Users registered in the app are exported to a time-stamped \texttt{.txt} in the app's \texttt{txt} directory; a \texttt{FileObserver} detects \texttt{CLOSE\_WRITE} and e-mails the file through JavaMail. \todo{Screenshots: running app, .txt file, received e-mail with timestamps.}
+\end{document}

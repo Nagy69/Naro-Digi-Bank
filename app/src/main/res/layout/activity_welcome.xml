@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/screenBg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="?attr/scrollBg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_hero"
+        android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="40dp" android:paddingBottom="24dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/naro_logo"
+            android:contentDescription="Naro Digi Bank logo" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:layout_marginStart="12dp">
+          <TextView android:text="Naro" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/brand_sand_soft"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="Personal Digi Bank" android:textSize="12sp" android:textColor="@color/on_primary_container"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation"
+          android:layout_marginTop="24dp" android:padding="24dp">
+        <TextView android:text="Naro Everyday" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:text="One wallet for your city" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:text="Top up in lira, dollars or crypto · pay for EV charging · stay in control of city services"
+            android:textSize="13sp" android:textColor="@color/secondary" android:layout_marginTop="8dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:padding="24dp">
+      <TextView android:text="Everyday banking, grounded in trust." style="@style/Naro.Text.Display"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <TextView android:text="Pay for city services, unlock EV chargers and stay protected by signed, audited commands."
+          style="@style/Naro.Text.Body" android:textSize="16sp" android:layout_marginTop="12dp"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation"
+          android:layout_marginTop="24dp" android:padding="16dp">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_shield"
+            android:contentDescription="@null" app:tint="@color/primary" xmlns:app="http://schemas.android.com/apk/res-auto" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginStart="12dp">
+          <TextView android:text="Protected by design" style="@style/Naro.Text.Title" android:textColor="@color/on_secondary_container"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="Biometric checks, hardware-backed request signing and a tamper-evident audit log."
+              style="@style/Naro.Text.Body" android:textColor="@color/on_secondary_container" android:layout_marginTop="4dp"
+              android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAccount"
+          style="@style/Naro.Button.Primary" android:text="Open a free account"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" />
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnSignIn"
+          style="@style/Naro.Button.Secondary" android:text="Sign in to Naro"
+          android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+      <TextView android:id="@+id/tvDebugReset" android:visibility="gone" android:text="DEBUG BUILD ONLY: reset all local app data"
+          android:textColor="@color/primary" android:textStyle="bold" android:textSize="13sp" android:gravity="center" android:padding="12dp"
+          android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

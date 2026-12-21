@@ -1,0 +1,5 @@
+== Idle network ==
+NORMAL, no congestion                  n=2000  p50=64 ms  p95=80 ms  p99=98 ms  max=124 ms  success=100.00%
+== Congested public lane (48 flooding threads) ==
+NORMAL under congestion                n=400  p50=211 ms  p95=228 ms  p99=235 ms  max=243 ms  success=100.00%
+HIGH (emergency) under congestion      n=2000  p50=44 ms  p95=52 ms  p99=60 ms  max=76 ms  success=100.00%

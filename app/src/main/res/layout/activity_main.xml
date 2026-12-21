@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/screenBg">
+<ScrollView android:id="@+id/svMain" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false" android:paddingBottom="88dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="?attr/scrollBg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@drawable/bg_hero"
+        android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="36dp" android:paddingBottom="24dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/ivAvatar" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_circle_btn" android:clipToOutline="true" android:scaleType="centerCrop"
+            android:contentDescription="@string/cd_profile" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginStart="12dp">
+          <TextView android:id="@+id/tvGreeting" android:text="Hello" android:textSize="18sp" android:textStyle="bold"
+              android:textColor="@color/brand_sand_soft" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:id="@+id/tvRole" android:text="-" android:textSize="12sp" android:textColor="@color/on_primary_container"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/btnLogout" android:layout_width="44dp" android:layout_height="44dp"
+            android:src="@drawable/ic_logout" android:background="@drawable/bg_pill_sand"
+            android:contentDescription="@string/cd_signout" app:tint="@color/on_secondary_container" />
+      </LinearLayout>
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation"
+          android:layout_marginTop="20dp" android:padding="20dp">
+        <TextView android:text="Naro Everyday" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/primary"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:text="@string/available_balance" android:textSize="12sp" android:textColor="@color/secondary" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvBalance" android:text="₺0.00" android:textSize="32sp" android:textStyle="bold"
+            android:textColor="@color/primary" android:fontFeatureSettings="tnum"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      </LinearLayout>
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="horizontal" android:layout_marginTop="16dp">
+        <LinearLayout android:id="@+id/btnSendMoney" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp"
+            android:orientation="horizontal" android:gravity="center" android:background="@drawable/bg_pill_sand"
+            android:clickable="true" android:focusable="true" android:contentDescription="@string/btn_send_money">
+          <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_transfer" android:contentDescription="@null" app:tint="@color/on_secondary_container" />
+          <TextView android:text="@string/btn_send_money" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/on_secondary_container"
+              android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <Space android:layout_width="12dp" android:layout_height="0dp" />
+        <LinearLayout android:id="@+id/btnPayBill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp"
+            android:orientation="horizontal" android:gravity="center" android:background="@drawable/bg_pill_sand"
+            android:clickable="true" android:focusable="true" android:contentDescription="@string/btn_pay_bill">
+          <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_bill" android:contentDescription="@null" app:tint="@color/on_secondary_container" />
+          <TextView android:text="@string/btn_pay_bill" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/on_secondary_container"
+              android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+      <TextView android:id="@+id/tvSession" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <TextView android:id="@+id/tvMsg" android:text="" android:visibility="gone" android:textSize="14sp"
+          android:textColor="@color/on_secondary_container" android:background="@drawable/bg_banner_ok" android:padding="12dp"
+          android:layout_marginBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <TextView android:text="@string/city_link" style="@style/Naro.Text.Title" android:layout_marginTop="0dp"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp"
+          android:layout_marginBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:text="@string/roundtrip" style="@style/Naro.Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvLatency" android:text="- ms" android:textSize="24sp" android:textStyle="bold"
+            android:textColor="@color/primary" android:fontFeatureSettings="tnum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvStatus" android:text="Status: idle" style="@style/Naro.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvGrid" android:text="Grid: -" style="@style/Naro.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvAlerts" android:text="Intrusion alerts: 0" style="@style/Naro.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </LinearLayout>
+
+
+      <TextView android:text="@string/city_actions" style="@style/Naro.Text.Title" android:layout_marginTop="24dp"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <LinearLayout android:id="@+id/btnUnlock" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_sand" android:elevation="?attr/cardElevation" android:padding="16dp"
+            android:clickable="true" android:focusable="true" android:minHeight="120dp">
+          <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_bolt" android:contentDescription="@null" app:tint="@color/primary" />
+          <TextView android:text="@string/unlock_title" style="@style/Naro.Text.Title" android:textColor="@color/on_secondary_container" android:layout_marginTop="12dp"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="@string/unlock_sub" style="@style/Naro.Text.Label" android:textColor="@color/on_secondary_container"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <Space android:layout_width="12dp" android:layout_height="0dp" />
+        <LinearLayout android:id="@+id/btnToggle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp"
+            android:clickable="true" android:focusable="true" android:minHeight="120dp">
+          <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_bulb" android:contentDescription="@null" app:tint="@color/primary" />
+          <TextView android:text="@string/streetlight" style="@style/Naro.Text.Title" android:layout_marginTop="12dp"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="@string/municipal_only" style="@style/Naro.Text.Label"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+        <LinearLayout android:id="@+id/btnEmergency" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp"
+            android:clickable="true" android:focusable="true" android:minHeight="120dp">
+          <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_warning" android:contentDescription="@null" app:tint="@color/error" />
+          <TextView android:text="@string/emergency_title" style="@style/Naro.Text.Title" android:layout_marginTop="12dp"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="@string/responders_only" style="@style/Naro.Text.Label"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <Space android:layout_width="12dp" android:layout_height="0dp" />
+        <LinearLayout android:id="@+id/btnMonitor" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp"
+            android:clickable="true" android:focusable="true" android:minHeight="120dp">
+          <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_monitor" android:contentDescription="@null" app:tint="@color/primary" />
+          <TextView android:text="@string/monitor_title" style="@style/Naro.Text.Title" android:layout_marginTop="12dp"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+          <TextView android:text="@string/monitor_sub" style="@style/Naro.Text.Label"
+              android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+      </LinearLayout>
+
+
+      <TextView android:text="@string/wallet" style="@style/Naro.Text.Title" android:layout_marginTop="24dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation" android:padding="16dp" android:layout_marginTop="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+          <com.google.android.material.textfield.TextInputLayout style="@style/Naro.Input" android:hint="@string/amount"
+              android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAmount" android:text="2"
+                android:inputType="numberDecimal" android:maxLines="1" android:layout_width="match_parent" android:layout_height="wrap_content" />
+          </com.google.android.material.textfield.TextInputLayout>
+          <Spinner android:id="@+id/spCurrency" android:layout_width="110dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" />
+        </LinearLayout>
+        <TextView android:text="@string/tariff" style="@style/Naro.Text.Label"
+            android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+          <com.google.android.material.button.MaterialButton android:id="@+id/btnTopUp" style="@style/Naro.Button.Secondary"
+              android:text="@string/add_money" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" />
+          <Space android:layout_width="12dp" android:layout_height="0dp" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/btnPay" style="@style/Naro.Button.Primary"
+              android:text="@string/pay_charging" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="14sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+
+      <TextView android:text="@string/recent_activity" style="@style/Naro.Text.Title" android:layout_marginTop="24dp"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" />
+      <LinearLayout android:id="@+id/llActivity" android:orientation="vertical" android:background="@drawable/bg_card_white" android:elevation="?attr/cardElevation"
+          android:padding="16dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@+id/tvNoActivity" android:text="@string/no_activity" style="@style/Naro.Text.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+      </LinearLayout>
+
+
+
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnExport" style="@style/Naro.Button.Secondary"
+          android:text="@string/export_users" app:icon="@drawable/ic_download" app:iconTint="@color/on_secondary_container"
+          android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>
+<ImageButton android:id="@+id/btnMenu" android:layout_width="56dp" android:layout_height="56dp"
+    android:layout_gravity="bottom|end" android:layout_marginEnd="20dp" android:layout_marginBottom="24dp"
+    android:src="@drawable/ic_menu" android:background="@drawable/bg_fab" android:elevation="6dp"
+    android:contentDescription="@string/cd_menu" app:tint="@color/brand_sand_soft" />
+</FrameLayout>

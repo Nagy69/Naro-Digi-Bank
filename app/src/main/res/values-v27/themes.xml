@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- windowLightNavigationBar needs API 27; minSdk is 26 (Lint NewApi fix). -->
+    <style name="Theme.DigiBank" parent="Base.Theme.DigiBank">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
