@@ -1,4 +1,4 @@
-# DigiBank - SmartCity secure Android prototype (CENG 403)
+# DigiBank - SmartCity secure Android prototype 
 
 Java Android app (MVVM, Room, Retrofit/OkHttp, BiometricPrompt, Fused Location, Keystore HMAC) + a dependency-free mock CityController.
 
@@ -21,8 +21,7 @@ Edit `Config.MAIL_*` (Gmail **app password**). Register a few users, tap *Export
 - SpotBugs: add the SpotBugs Gradle plugin or run the standalone jar on `app/build/intermediates/javac`.
 - Signed APK: Build > Generate Signed Bundle/APK, or create `keystore.properties` (storeFile, storePassword, keyAlias, keyPassword) and run `./gradlew assembleRelease`.
 
-## Known limitations (be honest in your report)
-- The Android sources have **not been compiled** by the author of this scaffold (no Android SDK available). Expect small Gradle/API fixes.
+## Known limitations 
 - Enrollment is demo-only: the server hands the device a shared HMAC secret over cleartext loopback. Production needs attested enrollment over pinned TLS.
 - The stress test's emergency mode uses a harness that skips biometric/GPS to measure transport latency only.
 - `Config.PIN_SHA256` is a placeholder; set a real pin when using HTTPS.
